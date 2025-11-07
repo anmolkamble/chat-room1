@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Chat Room</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      margin: 0;
+    }
+
+    .login-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 320px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #2f3640;
+    }
+
+    input, select {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 85%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 90%;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .login-box {
+        width: 90%;
+        padding: 20px;
+      }
+      input, select, button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Join the Chat</h2>
+
+    <input id="username" placeholder="Enter Username" required />
+
+    <!-- Gender select dropdown -->
+    <select id="gender">
+      <option value="" disabled selected>Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <input id="age" type="number" placeholder="Age" />
+    <input id="adminKey" type="password" placeholder="Admin Key (optional)" />
+
+    <button onclick="joinChat()">Join</button>
+
+    <div class="hint">Enter the Admin Key if you are an admin </div>
+  </div>
+
+  <script>
+    function joinChat() {
+      const username = document.getElementById('username').value.trim();
+      const gender   = document.getElementById('gender').value || 'N/A';
+      const age      = document.getElementById('age').value.trim() || 'N/A';
+      const adminKey = document.getElementById('adminKey')?.value.trim() || '';
+
+      if (!username) {
+        alert('Please enter a username!');
+        return;
+      }
+
+      if (!gender) {
+        alert('Please select your gender!');
+        return;
+      }
+
+      // Save user info (with adminKey) to sessionStorage
+      sessionStorage.setItem('chat_user', JSON.stringify({ username, gender, age, adminKey }));
+
+      // Redirect to chat page
+      window.location.href = '/chat.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+/* style.css — responsive + DM + admin styles */
+
+
+/* ---------- Global ---------- */
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #74ABE2, #5563DE);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+/* ---------- Layout ---------- */
+
+.container {
+    display: flex;
+    width: 900px;
+    height: 550px;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+    background: #2f3640;
+    color: white;
+    width: 250px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h3 {
+    margin: 0 0 15px;
+    font-size: 20px;
+    border-bottom: 2px solid #444;
+    padding-bottom: 5px;
+}
+
+#usersList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+#usersList li {
+    padding: 8px 10px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    background: #353b48;
+    color: #ecf0f1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#logoutBtn {
+    background: #e84118;
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#logoutBtn:hover {
+    background: #c23616;
+}
+
+
+/* ---------- Chat Section ---------- */
+
+.chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #f5f6fa;
+}
+
+.chat header {
+    background: #40739e;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.muted {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+
+/* Admin broadcast bar */
+
+.adminBar {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.adminBar input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.adminBar button {
+    background: #8e44ad;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.adminBar button:hover {
+    opacity: 0.95;
+}
+
+.kickBtn {
+    margin-left: 10px;
+    background: #e74c3c;
+    border: none;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.kickBtn:hover {
+    filter: brightness(1.05);
+}
+
+.messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.msg,
+.sys {
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.msg .from {
+    font-weight: bold;
+    color: #192a56;
+}
+
+.msg .txt {
+    color: #2f3640;
+}
+
+.msg .ts {
+    color: #888;
+    font-size: 12px;
+}
+
+
+/* DM highlight */
+
+.msg.dm {
+    background: #f0f1ff;
+    border-left: 4px solid #6c5ce7;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+.sys {
+    color: #718093;
+    font-style: italic;
+    text-align: center;
+}
+
+
+/* ---------- Message Form ---------- */
+
+.msgForm {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #dcdde1;
+    border-top: 1px solid #ccc;
+}
+
+.msgForm input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.msgForm button {
+    background: #44bd32;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 10px 20px;
+}
+
+.msgForm button:hover {
+    background: #4cd137;
+}
+
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #aaa;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 980px) {
+    .container {
+        width: 95vw;
+        height: 90vh;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        align-items: stretch;
+    }
+    .container {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        border-radius: 0;
+    }
+    .sidebar {
+        width: 100%;
+        order: 2;
+        padding: 12px;
+    }
+    .chat {
+        order: 1;
+        min-height: 60vh;
+    }
+    .chat header {
+        font-size: 16px;
+    }
+    .msgForm button {
+        padding: 10px 14px;
+    }
+}
